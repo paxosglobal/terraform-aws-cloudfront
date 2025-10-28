@@ -43,6 +43,11 @@ output "cloudfront_distribution_etag" {
   value       = element(concat(aws_cloudfront_distribution.this.*.etag, [""]), 0)
 }
 
+output "cloudfront_distribution_anycast_ip_list_id" {
+  description = "The ID of the IP List for CloudFront Anycast."
+  value       = element(concat(aws_cloudfront_distribution.this.*.anycast_ip_list_id, [""]), 0)
+}
+
 output "cloudfront_distribution_hosted_zone_id" {
   description = "The CloudFront Route 53 zone ID that can be used to route an Alias Resource Record Set to."
   value       = element(concat(aws_cloudfront_distribution.this.*.hosted_zone_id, [""]), 0)

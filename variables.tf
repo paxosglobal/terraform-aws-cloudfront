@@ -76,6 +76,12 @@ variable "web_acl_id" {
   default     = null
 }
 
+variable "anycast_ip_list_id" {
+  description = "The ID of an IP List for CloudFront Anycast."
+  type        = string
+  default     = null
+}
+
 variable "tags" {
   description = "A map of tags to assign to the resource."
   type        = map(string)

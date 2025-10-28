@@ -25,6 +25,7 @@ resource "aws_cloudfront_distribution" "this" {
   retain_on_delete    = var.retain_on_delete
   wait_for_deployment = var.wait_for_deployment
   web_acl_id          = var.web_acl_id
+  anycast_ip_list_id  = var.anycast_ip_list_id
   tags                = var.tags
 
   dynamic "logging_config" {
