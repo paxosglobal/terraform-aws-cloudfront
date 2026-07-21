@@ -257,6 +257,14 @@ resource "aws_cloudfront_distribution" "this" {
     }
   }
 
+  dynamic "viewer_mtls_config" {
+    for_each = var.viewer_mtls_config != null ? [var.viewer_mtls_config] : []
+    content {
+      mode             = viewer_mtls_config.value.mode
+      trust_store_arns = viewer_mtls_config.value.trust_store_arns
+    }
+  }
+
   restrictions {
     dynamic "geo_restriction" {
       for_each = [var.geo_restriction]

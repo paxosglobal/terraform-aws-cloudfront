@@ -139,6 +139,15 @@ variable "ordered_cache_behavior" {
   default     = []
 }
 
+variable "viewer_mtls_config" {
+  description = "Viewer mutual TLS configuration. When set, CloudFront validates client certificates against the provided trust stores."
+  type = object({
+    mode             = string       # "Required" or "Optional"
+    trust_store_arns = list(string)
+  })
+  default = null
+}
+
 variable "create_monitoring_subscription" {
   description = "If enabled, the resource for monitoring subscription will created."
   type        = bool
