@@ -143,7 +143,7 @@ variable "viewer_mtls_config" {
   description = "Viewer mutual TLS configuration. When set, CloudFront validates client certificates against the provided trust stores."
   type = object({
     mode             = string       # "Required" or "Optional"
-    trust_store_arns = list(string)
+    trust_store_ids  = list(string)
   })
   default = null
 }

@@ -260,8 +260,14 @@ resource "aws_cloudfront_distribution" "this" {
   dynamic "viewer_mtls_config" {
     for_each = var.viewer_mtls_config != null ? [var.viewer_mtls_config] : []
     content {
-      mode             = viewer_mtls_config.value.mode
-      trust_store_arns = viewer_mtls_config.value.trust_store_arns
+      mode = viewer_mtls_config.value.mode
+
+      dynamic "trust_store_config" {
+        for_each = viewer_mtls_config.value.trust_store_ids
+        content {
+          trust_store_id = trust_store_config.value
+        }
+      }
     }
   }
 
